@@ -25,7 +25,18 @@ and add short comments to tests that explain *why*, not just *what*.
   `store.js` (in-memory data), `seed.js` (starting data and practice users), `logger.js` (use it, no console.*).
 - `site/pages/*.html` – pages (protected pages are only served when logged in).
 - `site/public/js/app.js` – shared `window.App` helpers (header, api, toast); one `<page>.js` per page.
-- `tests/` – learner tests (starts empty; Claude Code creates the tests here).
+- `tests/` – learner tests (starts empty; Claude Code creates the tests here). This is the `testDir` in
+  `playwright.config.ts`.
+- `test/` – the Page Object Model version, built by the prompt in `prompts/pom-structure.md`:
+  `pages/` (`BasePage` + one class per page, exported from `index.ts`), `utils/` (helpers such as reset),
+  `specs/` (`<feature>.<scenario>.spec.ts`). Running that prompt switches `testDir` to `./test/specs`;
+  check `playwright.config.ts` to see which folder is active before adding tests or running one file.
+- `EXERCISES.md` – step-by-step exercises with prompts to paste; `prompts/` – longer ready-to-paste prompts.
+- `scripts/doctor.js` – the `npm run doctor` checks.
+
+## POM conventions (when `test/` exists)
+- Specs call page object methods only; locators live in page objects as getters.
+- Action methods for what a user does (`login(...)`); `verify...` methods hold the `expect` checks.
 
 ## Test conventions
 - Prefer, in order: `getByRole`, `getByLabel`, `getByTestId`, `getByText`; avoid long CSS/XPath chains.
